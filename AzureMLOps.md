@@ -42,3 +42,22 @@ Root folder: adf
 Once Data Factory is created, click "Overview" and "Author & Monitor", and click the pencil icon on the left ("Author")
 You can create new branch or Using existing "master" branch. 
 ![](https://github.com/kecoli/AzureMLOps/blob/master/datafactory.PNG)
+
+
+Create Azure Data Explore
+Go to https://portal.azure.com/#create/hub, search "Azure Data Explore" and "create"
+
+Resource group: MLADS_rg
+Cluster name: mlads
+Region: (US) West US 2
+Compute specifications: Dev(No SLA)
+Availability zones: None
+
+Once the service is created, click "Overview" and "Create database"
+Database name: MLADS
+keep the rest as is. 
+
+Create data connection:
+Select connection type: Blob storage
+Data connection name:
+
