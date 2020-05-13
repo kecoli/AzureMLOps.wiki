@@ -2,9 +2,9 @@ Hello world.
 
 This is a tutorial to walk through of how to set up ML platform and deploy ML models with a set of Azure Services. 
 
-Part 1: Account and Service Setup
+1. Part 1: Account and Service Setup
 
-Step 1: Create Azure subscription
+1.1  Step 1: Create Azure subscription
 https://azure.microsoft.com/en-us/free/
 
 Step 2: 
