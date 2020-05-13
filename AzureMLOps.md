@@ -14,4 +14,5 @@ Go to https://portal.azure.com/#home, click "Resource Group", and "Add" a new Re
 Step 3:
 Create Machine Learning Service:
 Go to https://portal.azure.com/#create/hub, search "Machine Learning":
+![](https://github.com/kecoli/AzureMLOps/blob/master/machinelearning.PNG)
 
