@@ -17,9 +17,13 @@ Go to https://portal.azure.com/#create/hub, search "Machine Learning":
 ![](https://github.com/kecoli/AzureMLOps/blob/master/machinelearning.PNG)
 
 Workspace Name: MLADS
+
 Resource group: MLADS_rg
+
 Location: (US) West US 2
+
 Workspace edition: Basic
+
 
 Create Azure DevOps Service:
 Go to https://azure.microsoft.com/en-us/services/devops, click "Start free"
