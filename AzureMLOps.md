@@ -21,6 +21,15 @@ Go to https://portal.azure.com/#create/hub, search "Machine Learning":
 * Location: (US) West US 2
 * Workspace edition: Basic
 
+Upload a sample dataset to the blob account:
+find the Storage account with name "mladsXXXX" under the resource group. 
+Click "Containers" service
+"+" Container with name "mlads"
+Click "Upload", and select the sample file from this github link:
+Click the file and click "Generate SAS", and select the permission, start and expiry time
+Save "Blob SAS URL". 
+
+
 
 Create Azure DevOps Service:
 Go to https://azure.microsoft.com/en-us/services/devops, click "Start free"
@@ -60,11 +69,16 @@ Database name: MLADS
 keep the rest as is. 
 
 As suggested from the instruction, you can follow the doc to create a table
-https://docs.microsoft.com/en-us/azure/data-explorer/ingest-data-event-hub#create-a-target-table-in-azure-data-explorer
+https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-table
 
-Create data connection:
-* Select connection type: Blob storage
-* Data connection name:MLADS
-Storage account: check the account name from Resource group, or choose the one from the dropdown menu
-Database: MLADS
-Table"
+Ingest new data(preview)
+Table: Create new with name "sampleusage"
+Ingestion type: From blob
+Link to Storage: paste the "Blob SAS URL"
+Click "Edit schema" and click "Start ingestion"
+Once the ingestion completes, run a sample query to check the data
+"sampleusage | take 10"
+
+the setup for Azure Data Explore is completed!
+
+
