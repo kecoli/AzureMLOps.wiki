@@ -79,6 +79,45 @@ Click "Edit schema" and click "Start ingestion"
 Once the ingestion completes, run a sample query to check the data
 "sampleusage | take 10"
 
+Click "Permissions", and "+ Add"
+Select a role: AllDatabasesAdmin
+Select principals: AAD "mlads_aad"
+Save
+ 
+
 the setup for Azure Data Explore is completed!
+
+Create Azure Active Directory (AAD)
+Click App registrations
+Name: mlads_aad
+Supported account types: single tenant
+Save the Application ID
+Click Certificates & secrets, and "+ New client secret"
+Save the Value
+
+
+Config the data flow in ADF
+
+Open a new branch in ADF, and name it "dev"
+In pipelines, create a new pipeline
+In "Activities", add Azure Data Explorer
+in Connection, click "+ New"
+
+Name: mlads_azure_data_explore
+Connect via integration runtime:  keep the default
+Account selection method: From Azure subscription
+Cluster: mlads 
+Tenant: keep the prefilled value
+Service principal ID:  paste the Application ID of mlads_aad
+Service principal key: paste the Value of the mlads_aad's secret. 
+Database: MLADS
+Test connection
+
+
+
+
+
+
+
 
 
