@@ -1,4 +1,4 @@
-``# Working in progress!!
+# Working in progress!!
 
 
 This is a tutorial to walk through of how to set up ML platform and deploy ML models with a set of Azure Services. 
@@ -13,6 +13,15 @@ Create a resource group:
 Go to https://portal.azure.com/#home, click "Resource Group", and "Add" a new Resource Group called "MLADS_rg", Select Region "US West"
 
 ## Step 3:
+
+Create Azure Active Directory (AAD)
+Click App registrations
+Name: mlads_aad
+Supported account types: single tenant
+Save the Application ID
+Click Certificates & secrets, and "+ New client secret"
+Save the Value
+
 Create Machine Learning Service:
 Go to https://portal.azure.com/#create/hub, search "Machine Learning":
 ![](https://github.com/kecoli/AzureMLOps/blob/master/machinelearning.PNG)
@@ -30,6 +39,9 @@ Click "Upload", and select the sample file from this github link:
 Click the file and click "Generate SAS", and select the permission, start and expiry time
 Save "Blob SAS URL". 
 
+In Access control, click "Add a role assignment"
+Role: Contributor
+Select: add your user account and AAD "mlads_aad" 
 
 
 Create Azure DevOps Service:
@@ -87,14 +99,6 @@ https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-tab
  
 the setup for Azure Data Explore is completed!
 
-Create Azure Active Directory (AAD)
-Click App registrations
-Name: mlads_aad
-Supported account types: single tenant
-Save the Application ID
-Click Certificates & secrets, and "+ New client secret"
-Save the Value
-
 
 Azure Key Vault
 Find the default Key Vault Service under the same resource group, with name "mladsXXXX".
@@ -145,6 +149,16 @@ Upload this file to your blob storage account under "mlads" Container
 
 
 
+Azure ML Service connection:
+
+* in Connection, in Compute tab, search Azure ML Service
+* Name: mlads_AzureMLService
+* Connect via integration runtime:  keep the default
+* Azure ML Service workspace selection method: From Azure subscription
+* Azure ML Service workspace name: MLADS
+* Test the connection and Apply
+
+
 ADF Pipeline Setup
 * Open a new branch in ADF, and name it "dev"
 * In pipelines, create a new pipeline
@@ -190,5 +204,16 @@ with (
 <|
 database('MLADS').sampleusage
 `
+
+Draw the link among the three activities
+
+You run the "Debug" to test this pipeline. If the run is successful, you can find a new file "mlads_1.tsv" inside the blob container "mlads"
+
+
+Add ML Execute Pipeline activity: search "ML Execute Pipeline" and add to the pipeline
+In General:
+Name: MLADS Execute Pipeline
+In Settings: 
+AML Service linked service: mlads_AzureMLService
 
 
