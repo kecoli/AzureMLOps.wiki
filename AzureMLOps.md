@@ -72,20 +72,19 @@ keep the rest as is.
 As suggested from the instruction, you can follow the doc to create a table
 https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-table
 
-Ingest new data(preview)
-Table: Create new with name "sampleusage"
-Ingestion type: From blob
-Link to Storage: paste the "Blob SAS URL"
-Click "Edit schema" and click "Start ingestion"
-Once the ingestion completes, run a sample query to check the data
-"sampleusage | take 10"
+* Ingest new data(preview)
+* Table: Create new with name "sampleusage"
+* Ingestion type: From blob
+* Link to Storage: paste the "Blob SAS URL"
+* Click "Edit schema" and click "Start ingestion"
+* Once the ingestion completes, run a sample query to check the data
+* "sampleusage | take 10"
 
-Click "Permissions", and "+ Add"
-Select a role: AllDatabasesAdmin
-Select principals: AAD "mlads_aad"
-Save
+* Click "Permissions", and "+ Add"
+* Select a role: AllDatabasesAdmin
+* Select principals: AAD "mlads_aad"
+* Save
  
-
 the setup for Azure Data Explore is completed!
 
 Create Azure Active Directory (AAD)
@@ -97,28 +96,96 @@ Click Certificates & secrets, and "+ New client secret"
 Save the Value
 
 
-Config the data flow in ADF
-
-Open a new branch in ADF, and name it "dev"
-In pipelines, create a new pipeline
-In "Activities", add Azure Data Explorer
-in Connection, click "+ New"
-
-Name: mlads_azure_data_explore
-Connect via integration runtime:  keep the default
-Account selection method: From Azure subscription
-Cluster: mlads 
-Tenant: keep the prefilled value
-Service principal ID:  paste the Application ID of mlads_aad
-Service principal key: paste the Value of the mlads_aad's secret. 
-Database: MLADS
-Test connection
-
-
 Azure Key Vault
+Find the default Key Vault Service under the same resource group, with name "mladsXXXX".
+Create a new Secrets 
+Upload options: Manual
+Name: blobSAS
+Value: {Blob SAS URL} you saved earlier
+
+Once the secret is created, click the "Access policies" of the Key Vault, and click "+ Add Access Policy"
+Configure from template: Key, Secret, & Certificate Management
+Select principal:  you can add your user account, and two "MLADS" (one from ADF, one from the Azure ML service)
+Check if the "Current Access Policies" has the two "MLADS" application
+
+Complete the Azure Key Vault Setup
+
+
+Config the connections in ADF
+
+Azure Data Explore Connection:
+
+* in Connection, search Azure Data Explore 
+
+* Name: mlads_azure_data_explore
+* Connect via integration runtime:  keep the default
+* Account selection method: From Azure subscription
+* Cluster: mlads 
+* Tenant: keep the prefilled value
+* Service principal ID:  paste the Application ID of mlads_aad
+* Service principal key: paste the Value of the mlads_aad's secret. 
+* Database: MLADS
+* Test connection
+
+Azure Blob Storage connection:
+
+* in Connection, search Azure Blob Storage
+* Name: mlads_AzureBlobStorage
+* Connect via integration runtime:  keep the default
+* Authentication method: Account Key
+* Account selection method: From Azure subscription
+* Stroage account name: mlads*****
+* Test the connection and Apply
+
+
+Upload the Config file to Blob Storage:
+Download this file, https://github.com/kecoli/AzureMLOps/blob/master/config.json
+Replace the blob account and key vault name with the ones you have. 
+Upload this file to your blob storage account under "mlads" Container
 
 
 
+ADF Pipeline Setup
+* Open a new branch in ADF, and name it "dev"
+* In pipelines, create a new pipeline
+* In General, click "open properties", and name the pipeline: mlads_pipeline
+* In Parameters: add new parameter
+* Name: modelName 
+* Type: String
+* DEFAULT VALUE: mlads
 
+Add "Lookup" activity: search "lookup" from the activities and add to the pipeline
+In General:
+Name: Get config
+In Settings:
+Source dataset: click +New and Search "Blob Storage", and select "Json"
+Name: Config
+Linked service: mlads_AzureBlobStorage
+Browse and select the "config.json" file
 
+Add "Web" activity: search "web" from the activities and add to the pipeline
+In General:
+Name: Get SAS
+In Settings:
+URL: add Dynamic content: @{activity('Get config').output.firstRow.blobSecretUrl}
+Method: Get
+In Advanced: Autentication: MSI
+Resource: https://vault.azure.net
+
+Add Azure Data Explore activity: search "Azure Data Explore" and add to the pipeline
+In General: 
+Name: Copy Data
+In Connection:
+Azure Data Explorer (Kusto) linked service: select mlads_azure_data_explore, and test connection
+In Command: add dynamic content: paste the following script and click "Finish"
+.export to tsv (h"@{activity('Get config').output.firstRow.storageUrl}/@{pipeline().parameters.modelName}@{activity('Get SAS').output.value}")  
+with ( 
+    sizeLimit=1000000000,
+    namePrefix=mlads, 
+    distributed=false,
+    includeHeaders=FirstFile,
+    encoding =UTF8NoBOM
+)
+<|
+database('MLADS').sampleusage
 
