@@ -1,28 +1,25 @@
 # Working in progress!!
 
 
-This is a tutorial to walk through of how to set up ML platform and deploy ML models with a set of Azure Services. 
+This is a tutorial on how to set up ML platform and deploy ML models with Azure. 
 
 # Part 1: Account and Service Setup
 
 ## Step 1: Create Azure subscription
 https://azure.microsoft.com/en-us/free/
 
-## Step 2: 
-Create a resource group:
+## Step 2: Create a resource group:
 Go to https://portal.azure.com/#home, click "Resource Group", and "Add" a new Resource Group called "MLADS_rg", Select Region "US West"
 
-## Step 3:
+## Step 3: Create Azure Active Directory (AAD)
+* Click App registrations
+* Name: mlads_aad
+* Supported account types: single tenant
+* Save the Application ID
+* Click Certificates & secrets, and "+ New client secret"
+* Save the Value
 
-Create Azure Active Directory (AAD)
-Click App registrations
-Name: mlads_aad
-Supported account types: single tenant
-Save the Application ID
-Click Certificates & secrets, and "+ New client secret"
-Save the Value
-
-Create Machine Learning Service:
+## Step 4: Create Machine Learning Service:
 Go to https://portal.azure.com/#create/hub, search "Machine Learning":
 ![](https://github.com/kecoli/AzureMLOps/blob/master/machinelearning.PNG)
 
@@ -31,31 +28,30 @@ Go to https://portal.azure.com/#create/hub, search "Machine Learning":
 * Location: (US) West US 2
 * Workspace edition: Basic
 
-Upload a sample dataset to the blob account:
-find the Storage account with name "mladsXXXX" under the resource group. 
-Click "Containers" service
-"+" Container with name "mlads"
-Click "Upload", and select the sample file from this github link:
-Click the file and click "Generate SAS", and select the permission, start and expiry time
-Save "Blob SAS URL". 
+## Step 5: Upload a sample dataset to the blob account:
 
-In Access control, click "Add a role assignment"
-Role: Contributor
-Select: add your user account and AAD "mlads_aad" 
-
-
-Create Azure DevOps Service:
-Go to https://azure.microsoft.com/en-us/services/devops, click "Start free"
-Create "New project" with Project name: "MLADS" and select "Private"
-Go to the root of the Devops, and click "Organization settings", and click "Azure Active Directory", and "Connect" directory", choose "Default Directory", and you may need to sign out and sign in again. 
-Go to "MLADS" project, and go to "Repos", find "Initialize with a README or gitignore", and click Initialize
+* Find the Storage account with name "mladsXXXX" under the resource group. 
+* Click "Containers" service
+* "+" Container with name "mlads"
+* Click "Upload", and select the sample file from this github link:https://github.com/kecoli/AzureMLOps/blob/master/sampleUsage.csv
+* Click the file and click "Generate SAS", and select the permission, start and expiry time
+* Save "Blob SAS URL". 
+* In Access control, click "Add a role assignment"
+* Role: Contributor
+* Select: add your user account and AAD "mlads_aad" 
 
 
+## Step 6: Create Azure DevOps Service:
+* Go to https://azure.microsoft.com/en-us/services/devops, click "Start free"
+* Create "New project" with Project name: "MLADS" and select "Private"
+* Go to the root of the Devops, and click "Organization settings", and click "Azure Active Directory", and "Connect" directory", choose "Default Directory", and you may need to sign out and sign in again. 
+* Go to "MLADS" project, and go to "Repos", find "Initialize with a README or gitignore", and click Initialize
 
 
-Create Azure Data Factory:
+
+
+## Step 7: Create Azure Data Factory:
 Go to https://portal.azure.com/#create/hub, search "data factory"
-
 * Name: MLADS
 * Version: V2
 * Location: (US) West US 2
@@ -71,7 +67,7 @@ You can create new branch or Using existing "master" branch.
 ![](https://github.com/kecoli/AzureMLOps/blob/master/datafactory.PNG)
 
 
-Create Azure Data Explore
+## Step 8: Create Azure Data Explore
 Go to https://portal.azure.com/#create/hub, search "Azure Data Explore" and "create"
 ![](https://github.com/kecoli/AzureMLOps/blob/master/azuredataexplore_create.PNG)
 * Resource group: MLADS_rg
@@ -81,8 +77,8 @@ Go to https://portal.azure.com/#create/hub, search "Azure Data Explore" and "cre
 * Availability zones: None
 
 Once the service is created, click "Overview" and "Create database"
-Database name: MLADS
-keep the rest as is. 
+* Database name: MLADS
+* keep the rest as is. 
 
 As suggested from the instruction, you can follow the doc to create a table
 https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-table
@@ -105,12 +101,12 @@ https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-tab
 the setup for Azure Data Explore is completed!
 
 
-Azure Key Vault
+## Step 9: Config Azure Key Vault
 Find the default Key Vault Service under the same resource group, with name "mladsXXXX".
-Create a new Secrets 
-Upload options: Manual
-Name: blobSAS
-Value: {Blob SAS URL} you saved earlier
+* Create a new Secrets 
+* Upload options: Manual
+* Name: blobSAS
+* Value: {Blob SAS URL} you saved earlier
 
 Once the secret is created, click the "Access policies" of the Key Vault, and click "+ Add Access Policy"
 Configure from template: Key, Secret, & Certificate Management
@@ -120,12 +116,12 @@ Check if the "Current Access Policies" has the two "MLADS" application
 Complete the Azure Key Vault Setup
 
 
-Config the connections in ADF
+# Part 3: Develop ADF pipeline
 
-Azure Data Explore Connection:
+## Step 1: Config the connections in ADF
 
-* in Connection, search Azure Data Explore 
-
+### Azure Data Explore Connection:
+in Connection, search Azure Data Explore 
 * Name: mlads_azure_data_explore
 * Connect via integration runtime:  keep the default
 * Account selection method: From Azure subscription
@@ -136,9 +132,8 @@ Azure Data Explore Connection:
 * Database: MLADS
 * Test connection
 
-Azure Blob Storage connection:
-
-* in Connection, search Azure Blob Storage
+### Azure Blob Storage connection:
+in Connection, search Azure Blob Storage
 * Name: mlads_AzureBlobStorage
 * Connect via integration runtime:  keep the default
 * Authentication method: Account Key
@@ -147,16 +142,16 @@ Azure Blob Storage connection:
 * Test the connection and Apply
 
 
-Upload the Config file to Blob Storage:
-Download this file, https://github.com/kecoli/AzureMLOps/blob/master/config.json
-Replace the blob account and key vault name with the ones you have. 
-Upload this file to your blob storage account under "mlads" Container
+### Upload the Config file to Blob Storage:
+* Download this file, https://github.com/kecoli/AzureMLOps/blob/master/config.json
+* Replace the blob account and key vault name with the ones you have. 
+* Upload this file to your blob storage account under "mlads" Container
 ![](https://github.com/kecoli/AzureMLOps/blob/master/uploadconfig.PNG)
 
 
-Azure ML Service connection:
+### Azure ML Service connection:
 
-* in Connection, in Compute tab, search Azure ML Service
+in Connection, in Compute tab, search Azure ML Service
 * Name: mlads_AzureMLService
 * Connect via integration runtime:  keep the default
 * Azure ML Service workspace selection method: From Azure subscription
