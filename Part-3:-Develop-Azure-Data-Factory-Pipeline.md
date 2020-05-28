@@ -41,7 +41,7 @@ in Connection, in Compute tab, search Azure ML Service
 * Test the connection and Apply
 
 
-ADF Pipeline Setup
+## ADF Pipeline Setup
 * Open a new branch in ADF, and name it "dev"
 * In pipelines, create a new pipeline
 * In General, click "open properties", and name the pipeline: mlads_pipeline
