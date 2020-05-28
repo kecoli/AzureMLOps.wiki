@@ -50,6 +50,9 @@ Create "New project" with Project name: "MLADS" and select "Private"
 Go to the root of the Devops, and click "Organization settings", and click "Azure Active Directory", and "Connect" directory", choose "Default Directory", and you may need to sign out and sign in again. 
 Go to "MLADS" project, and go to "Repos", find "Initialize with a README or gitignore", and click Initialize
 
+
+
+
 Create Azure Data Factory:
 Go to https://portal.azure.com/#create/hub, search "data factory"
 
@@ -70,7 +73,7 @@ You can create new branch or Using existing "master" branch.
 
 Create Azure Data Explore
 Go to https://portal.azure.com/#create/hub, search "Azure Data Explore" and "create"
-
+![](https://github.com/kecoli/AzureMLOps/blob/master/azuredataexplore_create.PNG)
 * Resource group: MLADS_rg
 * Cluster name: mlads
 * Region: (US) West US 2
@@ -83,6 +86,8 @@ keep the rest as is.
 
 As suggested from the instruction, you can follow the doc to create a table
 https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-table
+
+![](https://github.com/kecoli/AzureMLOps/blob/master/azuredataexplore_instruction.PNG)
 
 * Ingest new data(preview)
 * Table: Create new with name "sampleusage"
@@ -146,7 +151,7 @@ Upload the Config file to Blob Storage:
 Download this file, https://github.com/kecoli/AzureMLOps/blob/master/config.json
 Replace the blob account and key vault name with the ones you have. 
 Upload this file to your blob storage account under "mlads" Container
-
+![](https://github.com/kecoli/AzureMLOps/blob/master/uploadconfig.PNG)
 
 
 Azure ML Service connection:
@@ -206,9 +211,10 @@ database('MLADS').sampleusage
 `
 
 Draw the link among the three activities
+![](https://github.com/kecoli/AzureMLOps/blob/master/input.PNG)
 
 You run the "Debug" to test this pipeline. If the run is successful, you can find a new file "mlads_1.tsv" inside the blob container "mlads"
-
+![](https://github.com/kecoli/AzureMLOps/blob/master/mlads_1.PNG)
 
 Add ML Execute Pipeline activity: search "ML Execute Pipeline" and add to the pipeline
 In General:
