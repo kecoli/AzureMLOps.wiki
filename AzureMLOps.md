@@ -4,7 +4,6 @@
 This is a tutorial on how to set up ML platform and deploy ML models with Azure. 
 
 # Part 1: Account and Service Setup
-
 ## Step 1: Create Azure subscription
 https://azure.microsoft.com/en-us/free/
 
@@ -114,6 +113,12 @@ Select principal:  you can add your user account, and two "MLADS" (one from ADF,
 Check if the "Current Access Policies" has the two "MLADS" application
 
 Complete the Azure Key Vault Setup
+
+# Part 2: Develop Machine Learning Pipeline with Python SDK
+
+
+
+
 
 
 # Part 3: Develop ADF pipeline
