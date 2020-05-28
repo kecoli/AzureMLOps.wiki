@@ -1,4 +1,4 @@
-# Working in progress!!
+``# Working in progress!!
 
 
 This is a tutorial to walk through of how to set up ML platform and deploy ML models with a set of Azure Services. 
@@ -178,7 +178,8 @@ Name: Copy Data
 In Connection:
 Azure Data Explorer (Kusto) linked service: select mlads_azure_data_explore, and test connection
 In Command: add dynamic content: paste the following script and click "Finish"
-.export to tsv (h"@{activity('Get config').output.firstRow.storageUrl}/@{pipeline().parameters.modelName}@{activity('Get SAS').output.value}")  
+
+`.export to tsv (h"@{activity('Get config').output.firstRow.storageUrl}/@{pipeline().parameters.modelName}@{activity('Get SAS').output.value}")  
 with ( 
     sizeLimit=1000000000,
     namePrefix=mlads, 
@@ -188,4 +189,6 @@ with (
 )
 <|
 database('MLADS').sampleusage
+`
+
 
