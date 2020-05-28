@@ -11,6 +11,6 @@ Open Team Explorer, click Manage Connections, and add the repo.
 
 You should see the folder structure in Solution Explorer. You can right click the folder and choose open folders in File Explore, to access the local files. 
 
-Download the folder from this link to your locale folder 
+Download the folder from this link to your locale folder, and commit the changes to Azure DevOps Repo
  
 
