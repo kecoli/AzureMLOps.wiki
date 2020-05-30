@@ -38,15 +38,29 @@ in Connection, in Compute tab, search Azure ML Service
 * Azure ML Service workspace name: MLADS
 * Test the connection and Apply
 
+## Step 2: ADF Pipeline Dateset Setup
+Config Dateset:
+* New Dataset -> Azure Blob Storage -> Json
+* Name: Config
+* Linked service: mlads_AzureBlobStorage
+* Browse and select the "config.json" file
+
+AML Pipeline ID Dateset:
+* New Dataset -> Azure Blob Storage -> Json
+* Name: mlads_pipeline_config
+* Linked service: mlads_AzureBlobStorage
+* Browse and select the "mlads_pipeline_id.json" file under mlads/amlmetadata/mlads (this file is only available after you have run the python script to create the AML pipeline. 
 
 ## Step 2: ADF Pipeline Setup
-* Open a new branch in ADF, and name it "dev"
+* Either use the master branch or create a new branch, here I am using the master branch
 * In pipelines, create a new pipeline
 * In General, click "open properties", and name the pipeline: mlads_pipeline
 * In Parameters: add new parameter
-* Name: modelName 
-* Type: String
-* DEFAULT VALUE: mlads
+* Name: modelName Type: String DEFAULT VALUE: mlads
+* Name: runDate Type: Int DEFAULT VALUE: 20200601
+* Name: outputTableName Type: String DEFAULT VALUE: mlads_output
+* Name: inputTableName Type: String DEFAULT VALUE: sampleusage
+* Name: outputFileName Type: String DEFAULT VALUE: mlads_output.tsv
 
 Add "Lookup" activity: search "lookup" from the activities and add to the pipeline
 In General:
@@ -100,12 +114,6 @@ ML pipeline name: mlads_pipeline
 ML pipeline ID: @{activity('Get Latest ML Pipeline ID').output.firstRow.latestpipelinerunid}
 Experiment name: mlads
 ML pipeline parameters: datekey : @{pipeline().parameters.runDate}
-
-Add Copy data activity: search "Copy data" and add to the pipeline
-Name: Move Data
-Source dataset: mlads_Current
-File path type: File path in dataset
-Keep the rest as the default
 
 
 
