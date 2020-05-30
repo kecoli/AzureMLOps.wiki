@@ -1,5 +1,3 @@
-# Part 3: Develop ADF pipeline
-
 ## Step 1: Config the connections in ADF
 
 ### Azure Data Explore Connection:
