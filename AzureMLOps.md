@@ -8,9 +8,9 @@
 
 ### The following tutorial are structured into three parts in sequence. 
 
-# [Part 1: Account and Service Setup](https://github.com/kecoli/AzureMLOps/wiki/Part-1:-Account-and-Service-Setup)
+# [Part 1: Account and Service Setup](https://github.com/kecoli/AzureMLOps/wiki/Part-1:-Account-and-Service-Setup) (30 mins)
 
-# [Part 2: Develop Machine Learning Pipeline](https://github.com/kecoli/AzureMLOps/wiki/Part-2:-Develop-Machine-Learning-Pipeline)
+# [Part 2: Develop Machine Learning Pipeline](https://github.com/kecoli/AzureMLOps/wiki/Part-2:-Develop-Machine-Learning-Pipeline) (60 mins)
 
-# [Part 3: Develop Azure Data Factory Pipeline](https://github.com/kecoli/AzureMLOps/wiki/Part-3:-Develop-Azure-Data-Factory-Pipeline)
+# [Part 3: Develop Azure Data Factory Pipeline](https://github.com/kecoli/AzureMLOps/wiki/Part-3:-Develop-Azure-Data-Factory-Pipeline) (30 mins)
 
