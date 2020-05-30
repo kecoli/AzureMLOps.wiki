@@ -1,4 +1,3 @@
-# Part 1: Account and Service Setup
 ## Step 1: Create Azure subscription
 https://azure.microsoft.com/en-us/free/
 
