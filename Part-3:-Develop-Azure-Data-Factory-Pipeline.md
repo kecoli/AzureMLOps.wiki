@@ -56,13 +56,13 @@ AML Pipeline ID Dateset:
 * In pipelines, create a new pipeline
 * In General, click "open properties", and name the pipeline: mlads_pipeline
 * In Parameters: add new parameter
-* Name: modelName Type: String DEFAULT VALUE: mlads
-* Name: runDate Type: Int DEFAULT VALUE: 20200601
-* Name: outputTableName Type: String DEFAULT VALUE: mlads_output
-* Name: inputTableName Type: String DEFAULT VALUE: sampleusage
-* Name: outputFileName Type: String DEFAULT VALUE: mlads_output.tsv
+> * Name: modelName Type: String DEFAULT VALUE: mlads
+> * Name: runDate Type: Int DEFAULT VALUE: 20200601
+> * Name: outputTableName Type: String DEFAULT VALUE: mlads_output
+> * Name: inputTableName Type: String DEFAULT VALUE: sampleusage
+> * Name: outputFileName Type: String DEFAULT VALUE: mlads_output.tsv
 
-Add "Lookup" activity: search "lookup" from the activities and add to the pipeline
+* Add "Lookup" activity: search "lookup" from the activities and add to the pipeline
 In General:
 Name: Get config
 In Settings:
