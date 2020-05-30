@@ -1,4 +1,5 @@
-# Working in progress!!
+# Working in progress!! 
+due to the remote lab session, I need to convert the planned demo session to this self-serving material. I have also signed up for a in-person MLADS lab session later this year. Hope to cover more customized setup by that time
 
 # This is a self serving tutorial on how to set up ML platform and deploy ML models with Azure.
 
