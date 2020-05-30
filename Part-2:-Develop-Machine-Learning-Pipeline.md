@@ -21,7 +21,11 @@ You may encounter a few errors with missing python packages or wrong working dir
 
 Once you execute Run.py with isTest= True, you can find a running "Experiment" in Azure ML workspace. 
 
+Once the experiment looks good, you can change to isTest = False, and ready to create a ML pipeline. 
+
 Now you can execute Run.py with isTest= False, the script will trigger a ML pipeline build in Azure ML workspace. 
+
+Try to run the pipeline build at least once through your local Python environment. It would generate a json file to store the latest AML pipeline id and upload it to the blob storage account. This file will later tell the ADF pipeline what's the latest AML pipeline to trigger. 
 
 Now we can move to ADF configuration
 
