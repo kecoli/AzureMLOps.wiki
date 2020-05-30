@@ -1,5 +1,3 @@
-# Part 2: Develop Machine Learning Pipeline with Python SDK
-
 In this part, we will walk through how to config the ML code repo with Azure DevOps, and build, release and deploy a toy ML model. 
 
 ## Step 1: Build the repo folder system with Azure DevOps
