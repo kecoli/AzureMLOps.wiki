@@ -96,4 +96,18 @@ In General:
 Name: MLADS Execute Pipeline
 In Settings: 
 AML Service linked service: mlads_AzureMLService
+ML pipeline name: mlads_pipeline
+ML pipeline ID: @{activity('Get Latest ML Pipeline ID').output.firstRow.latestpipelinerunid}
+Experiment name: mlads
+ML pipeline parameters: datekey : @{pipeline().parameters.runDate}
+
+Add Copy data activity: search "Copy data" and add to the pipeline
+Name: Move Data
+Source dataset: mlads_Current
+File path type: File path in dataset
+Keep the rest as the default
+
+
+
+
 
