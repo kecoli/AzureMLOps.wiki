@@ -15,6 +15,19 @@ Remember to add your subscription information to the config files.
 
 ![](https://github.com/kecoli/AzureMLOps/blob/master/config1.PNG)
  
+* tenant_id = {you can find this from Azure Active Directory page}
+* service_principal_id = {Application (client) ID of mlads_aad}
+* subscription_id = {you can find this from Azure Portal Subscription tab}
+* resource_group = MLADS_rg
+* WorkSpace = MLADS
+* BlobName= mlads
+* Data_factory_name = dfcompute
+* location = westus
+* keyVaultUrl = {https://mlads*******.vault.azure.net}
+
+
+
+
 ## Step 2: Build ML pipeline with Azure ML Python SDK
 
 Use your favorite Python editor ( I am using Eclipse + Pydev), and execute Run.py line by line 
