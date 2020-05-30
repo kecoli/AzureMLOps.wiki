@@ -1,7 +1,12 @@
 # Working in progress!!
 
+# This is a self serving tutorial on how to set up ML platform and deploy ML models with Azure.
 
-This is a tutorial on how to set up ML platform and deploy ML models with Azure. 
+### For MLADS lab session attendees (Microsoft Only), please help to sign in through the form below. We may continue the content development on a team site, and would like to send you the updated location through the email you provided in the form
+
+## [MLADS lab session sign-in form (Optional)](https://forms.office.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR9rm_mddWdVGnsgNe1xWflZUMkVSNVlQM0E4V0hGWFVCMUc4WDdSSk5QQi4u)
+
+
 
 # [Part 1: Account and Service Setup](https://github.com/kecoli/AzureMLOps/wiki/Part-1:-Account-and-Service-Setup)
 
