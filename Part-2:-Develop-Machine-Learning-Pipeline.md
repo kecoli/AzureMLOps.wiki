@@ -11,8 +11,9 @@ You should see the folder structure in Solution Explorer. You can right click th
 
 Download the folder from this link to your locale folder, and commit the changes back to Azure DevOps Repo.
 
+Remember to add your subscription information to the config files. 
 
-
+![](https://github.com/kecoli/AzureMLOps/blob/master/config1.PNG)
  
 ## Step 2: Build ML pipeline with Azure ML Python SDK
 
