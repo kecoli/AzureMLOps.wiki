@@ -13,16 +13,7 @@ Go to https://portal.azure.com/#home, click "Resource Group", and "Add" a new Re
 * Click Certificates & secrets, and "+ New client secret"
 * Save the Value
 
-## Step 4: Create Machine Learning Service:
-Go to https://portal.azure.com/#create/hub, search "Machine Learning":
-![](https://github.com/kecoli/AzureMLOps/blob/master/machinelearning.PNG)
-
-* Workspace Name: MLADS
-* Resource group: MLADS_rg
-* Location: (US) West US 2
-* Workspace edition: Basic
-
-## Step 5: Upload a sample dataset to the blob account:
+## Step 4: Upload a sample dataset to the blob account:
 
 * Find the Storage account with name "mladsXXXX" under the resource group. 
 * Click "Containers" service
@@ -34,6 +25,25 @@ Go to https://portal.azure.com/#create/hub, search "Machine Learning":
 * Role: Contributor
 * Select: add your user account and AAD "mlads_aad" 
 
+## Step 5: Create Machine Learning Service:
+Go to https://portal.azure.com/#create/hub, search "Machine Learning":
+![](https://github.com/kecoli/AzureMLOps/blob/master/machinelearning.PNG)
+
+* Workspace Name: MLADS
+* Resource group: MLADS_rg
+* Location: (US) West US 2
+* Workspace edition: Basic
+
+Click "Launch now" under "Try the new Azure Machine Learning studio" 
+
+* In DataStores tab, click "New datastore"
+* Datastore name" mlads
+Datastore type: Azure Blob Storage
+Account selection method: From Azure subscription
+Storage account: mlads*****
+Blob container: mlads
+Authentication type: Account key
+Account key: paste the key from the blob account "Access keys" tab. 
 
 ## Step 6: Create Azure DevOps Service:
 * Go to https://azure.microsoft.com/en-us/services/devops, click "Start free"
