@@ -81,7 +81,7 @@ in Connection, in Compute tab, search Azure ML Service
 
 3. Add "Copy Data" activity: search "Azure Data Explore" and add to the pipeline
 > * General: 
->   *Name: Copy Data
+>   * Name: Copy Data
 > * Connection:
 >   * Azure Data Explorer (Kusto) linked service: select mlads_azure_data_explore, and test connection
 > * Command: 
@@ -102,6 +102,7 @@ in Connection, in Compute tab, search Azure ML Service
 > ![](https://github.com/kecoli/AzureMLOps/blob/master/input.PNG)
 
 > You run the "Debug" to test this pipeline. If the run is successful, you can find a new file "mlads_1.tsv" inside the blob container "mlads"
+
 > ![](https://github.com/kecoli/AzureMLOps/blob/master/mlads_1.PNG)
 
 
@@ -126,7 +127,7 @@ in Connection, in Compute tab, search Azure ML Service
 
 6. Add "Create Merge Table" activity: search "Azure Data Explore" and add to the pipeline
 > * General: 
->   *Name: Create Merge Table
+>   * Name: Create Merge Table
 > * Connection:
 >   * Azure Data Explorer (Kusto) linked service: select mlads_azure_data_explore, and test connection
 > * Command: 
