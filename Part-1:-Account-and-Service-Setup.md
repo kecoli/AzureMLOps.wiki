@@ -160,9 +160,9 @@ I created two Secret during this tutorial, one for storing SAS token of blob acc
 
 
 ## Glossary:
-AML: Azure Machine Learning Service
-ADF: Azure Data Factory V2
-Blob: Azure Blob Storage
-AAD: Azure Active Directory
-MLADS: Machine Learning and Data Science Conference
+* AML: Azure Machine Learning Service
+* ADF: Azure Data Factory V2
+* Blob: Azure Blob Storage
+* AAD: Azure Active Directory
+* MLADS: Machine Learning and Data Science Conference
 
