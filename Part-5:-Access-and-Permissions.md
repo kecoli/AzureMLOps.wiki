@@ -1,1 +1,1 @@
-## Step
+Most of the error you may encounter is about the permission and access. In general, you need to config the permission between each pair of the services. I tried to add most of the permission steps in previous modules, however, depend on the choices of different security level and authentication selections,  you may need some additional configuration of the permission. 
