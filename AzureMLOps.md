@@ -1,6 +1,6 @@
 This tutorial is created for the lab session for MLADS 2020 conference
 
-Lab Session: "How to use Azure to grow Azure: ML development with Azure MLOps"
+# Lab Session: "How to use Azure to grow Azure: ML development with Azure MLOps"
 
 Due to the remote lab, the hands on demo session has been converted to this self-serving material. This poses some challenges given the complexity of the ML platform. I have also signed up for a in-person MLADS lab session later this year. Hope to cover more customized setup by that time.
 
