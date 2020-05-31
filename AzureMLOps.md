@@ -1,3 +1,7 @@
+This tutorial is created for the lab session for MLADS 2020 conference
+
+Lab Session: "How to use Azure to grow Azure: ML development with Azure MLOps"
+
 Due to the remote lab, the hands on demo session has been converted to this self-serving material. This poses some challenges given the complexity of the ML platform. I have also signed up for a in-person MLADS lab session later this year. Hope to cover more customized setup by that time.
 
 This is a self serving tutorial on how to set up ML platform and deploy ML models with Azure. No prior experience on Azure is needed. However, some experience with Python programming can help to expedite the learning. My plan is to walk through how to set up a ML platform where Applied Scientist can self-serve on managing ML models in production. This template replicates a simplified version of the MLOPs system my team is using, which has hosted 30+ ML models in production to support Microsoft Cloud. Happy to discuss more on the extension and best practice. 
