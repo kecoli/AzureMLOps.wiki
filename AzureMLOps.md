@@ -23,5 +23,7 @@ _[MLADS lab session sign-in form (Optional)](https://forms.office.com/Pages/Resp
 
 ## [Part 3: Develop Azure Data Factory Pipeline](https://github.com/kecoli/AzureMLOps/wiki/Part-3:-Develop-Azure-Data-Factory-Pipeline) (30 mins)
 
+## [Part-4:-Develop-Azure-DevOps-Pipeline](https://github.com/kecoli/AzureMLOps/wiki/Part-4:-Develop-Azure-DevOps-Pipeline)
 
+## [Part-5:-Access-and-Permissions](https://github.com/kecoli/AzureMLOps/wiki/Part-5:-Access-and-Permissions)
 ***
