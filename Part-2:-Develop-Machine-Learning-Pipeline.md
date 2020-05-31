@@ -50,13 +50,7 @@ You can refer to the inline comments on what each script does.
 
 You may encounter a few errors with missing python packages or wrong working directory. 
 
-
-
-
-
 Once you execute Run.py with isTest= True, you can find a running "Experiment" in Azure ML workspace. 
-
-Once the experiment looks good, you can change to isTest = False, and ready to create a ML pipeline. 
 
 Now you can execute Run.py with isTest= False, the script will trigger a ML pipeline build in Azure ML workspace. 
 
