@@ -42,5 +42,5 @@ Keep the rest as the default
   * Script Location: Inline script
   * Inline Script: python ./environment_setup/RunAll.py $(model) $(environment) $(sppw)
 
-** Step 3: Connect CI and CD
+## Step 3: Connect CI and CD
 ![](https://github.com/kecoli/AzureMLOps/blob/master/CICD.PNG)
