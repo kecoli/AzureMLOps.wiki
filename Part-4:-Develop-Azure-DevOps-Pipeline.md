@@ -1,5 +1,5 @@
 ## Step 1: Setup Continuous Integration
-
+![](https://github.com/kecoli/AzureMLOps/blob/master/mlads_ci.PNG)
 Go to Azure DevOps https://dev.azure.com/, and click "Pipelines" tab. 
 * Create a pipeline from Azure Repos Git, and select "MLADS"
   * Name: MLADS-CI
@@ -18,7 +18,7 @@ Go to Azure DevOps https://dev.azure.com/, and click "Pipelines" tab.
     * Artifact publish location: Azure Pipeline
 
 ## Step 2: Setup Continuous Deployment
-
+![](https://github.com/kecoli/AzureMLOps/blob/master/mlads_cd.PNG)
 Create Pipeline from Release: 
 * Stage name: Dev
 * Run on agent:
@@ -41,3 +41,6 @@ Keep the rest as the default
   * Script Type: Bash
   * Script Location: Inline script
   * Inline Script: python ./environment_setup/RunAll.py $(model) $(environment) $(sppw)
+
+** Step 3: Connect CI and CD
+![](https://github.com/kecoli/AzureMLOps/blob/master/CICD.PNG)
