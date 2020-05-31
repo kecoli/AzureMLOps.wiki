@@ -1,3 +1,4 @@
+
 ## Step 1: Create Azure subscription
 https://azure.microsoft.com/en-us/free/
 
@@ -155,5 +156,13 @@ Once the secret is created,
 
 Check if the "Current Access Policies" has the two "MLADS" application
 
-I created two Secret during this tutorial, one for storing SAS token of blob account, one for storing mlads_add service principle password. 
+I created two Secret during this tutorial, one for storing SAS token of blob account, one for storing mlads_aad service principle password. 
+
+
+## Glossary:
+AML: Azure Machine Learning Service
+ADF: Azure Data Factory V2
+Blob: Azure Blob Storage
+AAD: Azure Active Directory
+MLADS: Machine Learning and Data Science Conference
 
