@@ -2,9 +2,19 @@
 https://azure.microsoft.com/en-us/free/
 
 ## Step 2: Create a resource group:
-Go to https://portal.azure.com/#home, click "Resource Group", and "Add" a new Resource Group called "MLADS_rg", Select Region "US West"
+* Go to https://portal.azure.com/#home
+* click "Resource Group"
+* "Add" a new Resource Group
+* Name: "MLADS_rg"
+* Region: "US West" (YMMV)
+
+We will create and link all the services under this resource group. 
+
 
 ## Step 3: Create Azure Active Directory (AAD)
+
+We use [Azure Active Directory](https://azure.microsoft.com/en-us/services/active-directory/#overview) to manage the identify across services. 
+
 * Click App registrations
 * Name: mlads_aad
 * Supported account types: single tenant
@@ -12,19 +22,12 @@ Go to https://portal.azure.com/#home, click "Resource Group", and "Add" a new Re
 * Click Certificates & secrets, and "+ New client secret"
 * Save the Value
 
-## Step 4: Upload a sample dataset to the blob account:
 
-* Find the Storage account with name "mladsXXXX" under the resource group. 
-* Click "Containers" service
-* "+" Container with name "mlads"
-* Click "Upload", and select the sample file from this github link:https://github.com/kecoli/AzureMLOps/blob/master/sampleUsage.csv
-* Click the file and click "Generate SAS", and select the permission, start and expiry time
-* Save "Blob SAS URL". 
-* In Access control, click "Add a role assignment"
-* Role: Contributor
-* Select: add your user account and AAD "mlads_aad" 
 
-## Step 5: Create Machine Learning Service:
+## Step 4: Create Machine Learning Service:
+
+In this tutorial, we use [Azure Machine Learning Service ](https://azure.microsoft.com/en-us/services/machine-learning/) to manage compute VM, execute Python (or R) scripts. AML supports many more functions such as API and data distribution, which are out of the scope of this tutorial. AML has Python SDK that permits almost all the service configuration with Python, very friendly to Data Scientist.
+
 Go to https://portal.azure.com/#create/hub, search "Machine Learning":
 ![](https://github.com/kecoli/AzureMLOps/blob/master/machinelearning.PNG)
 
@@ -36,24 +39,47 @@ Go to https://portal.azure.com/#create/hub, search "Machine Learning":
 Click "Launch now" under "Try the new Azure Machine Learning studio" 
 
 * In DataStores tab, click "New datastore"
-* Datastore name" mlads
-Datastore type: Azure Blob Storage
-Account selection method: From Azure subscription
-Storage account: mlads*****
-Blob container: mlads
-Authentication type: Account key
-Account key: paste the key from the blob account "Access keys" tab. 
+  * Datastore name" mlads
+  * Datastore type: Azure Blob Storage
+  * Account selection method: From Azure subscription
+  * Storage account: mlads*****
+  * Blob container: mlads
+  * Authentication type: Account key
+  * Account key: paste the key from the blob account "Access keys" tab. 
+
+This step is to attach a container from the blob account to ML workspace. 
+
+## Step 5: Upload a sample dataset to the blob account:
+
+In this step, we are going to upload a toy dataset to a blob storage, as the starting point of the data flow. 
+
+* Find the Storage account with name "mladsXXXX" under the resource group. This blob account was created by AML. 
+* Click "Containers" service
+* "+" Container with name "mlads"
+* Click "Upload", and select the sample file from this github link:https://github.com/kecoli/AzureMLOps/blob/master/sampleUsage.csv
+* Click the file and click "Generate SAS", and select the permission, start and expiry time
+* Save "Blob SAS URL". 
+* In Access control, click "Add a role assignment"
+* Role: Contributor
+* Select: add your user account and AAD "mlads_aad" 
+
+Some service will need to access the blob through SAS token, while other services prefer the Account Key. In general, SAS token is a better way for management the security. 
 
 ## Step 6: Create Azure DevOps Service:
+
+[Azure DevOps](https://dev.azure.com/) is such a powerful toolkit. It does everything Github has, in addition, it provides the management of pipelines and release, issue tracking, and many others. In this tutorial, we use Azure DevOps for git control of both ML scripts and Pipeline templates, Pipeline and Release management for Continuous Integration and Deployment (CI/CD). We will address CICD in depth in a later module. 
+
 * Go to https://azure.microsoft.com/en-us/services/devops, click "Start free"
 * Create "New project" with Project name: "MLADS" and select "Private"
 * Go to the root of the Devops, and click "Organization settings", and click "Azure Active Directory", and "Connect" directory", choose "Default Directory", and you may need to sign out and sign in again. 
 * Go to "MLADS" project, and go to "Repos", find "Initialize with a README or gitignore", and click Initialize
 
-
-
+The "MLADS" repo will track both the Python ML scripts and Azure Data Factory scripts that we will see in the later module. 
 
 ## Step 7: Create Azure Data Factory:
+
+[Azure Data Factory](https://azure.microsoft.com/en-us/services/data-factory/) carries the data across different services. In this tutorial, we use ADF to manage the overall data pipeline. Notice AML also has a "pipeline" concept. The difference between the two is ADF pipeline is a higher layer on top of the AML pipeline. ADF pipeline move data from Azure Data Explore to Azure Blob Storage, where AML pipeline picks up the data as the model input, runs ML scripts, and produce the model output back tot Azure Blob Storage, and then picked up by Azure Data Explore to meet the user. 
+
 Go to https://portal.azure.com/#create/hub, search "data factory"
 * Name: MLADS
 * Version: V2
@@ -64,13 +90,15 @@ Go to https://portal.azure.com/#create/hub, search "data factory"
 * Branch Name: master
 * Root folder: adf
 
-
 Once Data Factory is created, click "Overview" and "Author & Monitor", and click the pencil icon on the left ("Author")
 You can create new branch or Using existing "master" branch. 
 ![](https://github.com/kecoli/AzureMLOps/blob/master/datafactory.PNG)
 
 
 ## Step 8: Create Azure Data Explore
+
+We use [Azure Data Explore](https://docs.microsoft.com/en-us/azure/data-explorer/data-explorer-overview) to host dataset. In this tutorial, we will first import the data to Azure Data Explore as the starting point, and at the end load the ML output back to Azure Data Explore. Majority of teams in Azure are using Azure Data Explore to host, view, analysis data. 
+
 Go to https://portal.azure.com/#create/hub, search "Azure Data Explore" and "create"
 ![](https://github.com/kecoli/AzureMLOps/blob/master/azuredataexplore_create.PNG)
 * Resource group: MLADS_rg
@@ -101,10 +129,11 @@ https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-tab
 * Select principals: AAD "mlads_aad"
 * Save
  
-the setup for Azure Data Explore is completed!
-
 
 ## Step 9: Config Azure Key Vault
+
+We use [Azure Key Vault](https://docs.microsoft.com/en-us/azure/key-vault/general/basic-concepts) to store a few keys for authentication purpose inside ADF. 
+
 Find the default Key Vault Service under the same resource group, with name "mladsXXXX".
 * Create a new Secrets 
 * Upload options: Manual
@@ -116,4 +145,5 @@ Configure from template: Key, Secret, & Certificate Management
 Select principal:  you can add your user account, and two "MLADS" (one from ADF, one from the Azure ML service)
 Check if the "Current Access Policies" has the two "MLADS" application
 
-Complete the Azure Key Vault Setup
+
+
