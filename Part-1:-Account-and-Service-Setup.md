@@ -51,7 +51,9 @@ This step is to attach a container from the blob account to ML workspace.
 
 ## Step 5: Upload a sample dataset to the blob account:
 
-In this step, we are going to upload a toy dataset to a blob storage, as the starting point of the data flow. 
+In this step, we are going to upload a toy dataset to a blob storage, as the starting point of the data flow.
+ 
+![](https://github.com/kecoli/AzureMLOps/blob/master/blob.PNG)
 
 * Find the Storage account with name "mladsXXXX" under the resource group. This blob account was created by AML. 
 * Click "Containers" service
@@ -63,11 +65,13 @@ In this step, we are going to upload a toy dataset to a blob storage, as the sta
 * Role: Contributor
 * Select: add your user account and AAD "mlads_aad" 
 
-Some service will need to access the blob through SAS token, while other services prefer the Account Key. In general, SAS token is a better way for management the security. 
+Some service will need to access the blob through SAS token, while other services are OK with Account Key. In general, SAS token is a better way for management the security. 
 
 ## Step 6: Create Azure DevOps Service:
 
-[Azure DevOps](https://dev.azure.com/) is such a powerful toolkit. It does everything Github has, in addition, it provides the management of pipelines and release, issue tracking, and many others. In this tutorial, we use Azure DevOps for git control of both ML scripts and Pipeline templates, Pipeline and Release management for Continuous Integration and Deployment (CI/CD). We will address CICD in depth in a later module. 
+[Azure DevOps](https://docs.microsoft.com/en-us/azure/devops/user-guide/what-is-azure-devops?view=azure-devops) is a powerful toolkit. In this tutorial, we use Azure DevOps for git control of both ML scripts and Pipeline templates, Pipeline and Release management for Continuous Integration and Deployment (CI/CD). We will address CICD in depth in a later module. 
+
+![](https://github.com/kecoli/AzureMLOps/blob/master/devops.PNG)
 
 * Go to https://azure.microsoft.com/en-us/services/devops, click "Start free"
 * Create "New project" with Project name: "MLADS" and select "Private"
@@ -78,7 +82,7 @@ The "MLADS" repo will track both the Python ML scripts and Azure Data Factory sc
 
 ## Step 7: Create Azure Data Factory:
 
-[Azure Data Factory](https://azure.microsoft.com/en-us/services/data-factory/) carries the data across different services. In this tutorial, we use ADF to manage the overall data pipeline. Notice AML also has a "pipeline" concept. The difference between the two is ADF pipeline is a higher layer on top of the AML pipeline. ADF pipeline move data from Azure Data Explore to Azure Blob Storage, where AML pipeline picks up the data as the model input, runs ML scripts, and produce the model output back tot Azure Blob Storage, and then picked up by Azure Data Explore to meet the user. 
+[Azure Data Factory](https://docs.microsoft.com/en-us/azure/data-factory/introduction) carries the data across different services. In this tutorial, we use ADF to manage the overall data pipeline. Notice AML also has a "pipeline" concept. The difference between the two is ADF pipeline is a higher layer on top of the AML pipeline. ADF pipeline move data from Azure Data Explore to Azure Blob Storage, where AML pipeline picks up the data as the model input, runs ML scripts, and produce the model output back tot Azure Blob Storage, and then picked up by Azure Data Explore to meet the user. 
 
 Go to https://portal.azure.com/#create/hub, search "data factory"
 * Name: MLADS
@@ -94,6 +98,7 @@ Once Data Factory is created, click "Overview" and "Author & Monitor", and click
 You can create new branch or Using existing "master" branch. 
 ![](https://github.com/kecoli/AzureMLOps/blob/master/datafactory.PNG)
 
+I encountered some login issues with ADF, since I have a few Microsoft accounts (personal and company). I resolved those issues through log out, close browser, and log in back (deselect the 'stay logged in' option). 
 
 ## Step 8: Create Azure Data Explore
 
