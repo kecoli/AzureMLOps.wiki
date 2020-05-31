@@ -176,7 +176,8 @@ in Connection, in Compute tab, search Azure ML Service
 > with ( format = 'tsv', tags = '[@{pipeline().parameters.runDate}]', ignoreFirstRecord = true)
 > `
 
-11. Final Step, draw the link to connect each activity from activity 1 to 9. 
+11. Final Step, draw the link to connect each activity from activity 1 to 10. You can also configure the Triggers for pipeline scheduling and monitoring. 
 
 ![](https://github.com/kecoli/AzureMLOps/blob/master/pipeline.PNG)
+
 
