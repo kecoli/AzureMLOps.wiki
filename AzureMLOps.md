@@ -1,4 +1,4 @@
-This tutorial is created for the lab session for MLADS 2020 conference
+This tutorial is created for the lab session for **MLADS 2020 conference**
 
 # Lab Session: "How to use Azure to grow Azure: ML development with Azure MLOps"
 
