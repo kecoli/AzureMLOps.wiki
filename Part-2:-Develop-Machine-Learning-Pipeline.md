@@ -37,7 +37,7 @@ The MLADS repo contains two main folder: adf and aml. As the name suggests, ADF 
   * aml_service: this folder saves Model specific configs and ML pipeline scripts
     * Run.py: ML pipeline script to generate the ML pipeline
     * setup.ini: this file passes the model required compute VM config. 
-  * mlads.py: this .py script is the model script, read the data, run the model and make predictions. 
+  * mlads.py: this .py script is the model script, read the data, run the model and make predictions. Here we are going to build a simple CF recommendation model to recommend the next Azure service for each subscription.
 
 ## Step 2: Build ML pipeline with Azure ML Python SDK
 
