@@ -52,7 +52,7 @@ in Connection, in Compute tab, search Azure ML Service
 * Linked service: mlads_AzureBlobStorage
 * Browse and select the "mlads_pipeline_id.json" file under mlads/amlmetadata/mlads (this file is only available after you have run the python script to create the AML pipeline. 
 
-## Step 2: ADF Pipeline Setup
+## Step 3: ADF Pipeline Setup
 * Either use the master branch or create a new branch, here I am using the master branch
 * In pipelines, create a new pipeline
 * In General, click "open properties", and name the pipeline: mlads_pipeline
@@ -175,7 +175,7 @@ You run the "Debug" to test this pipeline. If the run is successful, you can fin
 with ( format = 'tsv', tags = '[@{pipeline().parameters.runDate}]', ignoreFirstRecord = true)
 `
 
-10. Final Step, draw the link to connect each activity from Step 1 to 9. 
+10. Final Step, draw the link to connect each activity from activity 1 to 9. 
 
 ![](https://github.com/kecoli/AzureMLOps/blob/master/pipeline.PNG)
 
