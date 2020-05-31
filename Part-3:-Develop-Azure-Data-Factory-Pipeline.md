@@ -1,4 +1,4 @@
-## Step 1: Config the connections in ADF
+## Step 1: ADF Connections Setup
 
 ### Azure Data Explore Connection:
 in Connection, search Azure Data Explore 
