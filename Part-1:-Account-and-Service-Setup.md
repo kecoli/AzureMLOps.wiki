@@ -135,11 +135,12 @@ https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-tab
 * Save
  
 
-## Step 9: Config Azure Key Vault
+## Step 9: Configure Azure Key Vault
 
 We use [Azure Key Vault](https://docs.microsoft.com/en-us/azure/key-vault/general/basic-concepts) to store a few keys for authentication purpose inside ADF. 
 
-Find the default Key Vault Service under the same resource group, with name "mladsXXXX".
+Find the default Key Vault Service under the same resource group, with name "mladsXXXX". This Key Vault was created with AML. 
+
 * Create a new Secrets 
 * Upload options: Manual
 * Name: blobSAS
