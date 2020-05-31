@@ -114,7 +114,7 @@ You run the "Debug" to test this pipeline. If the run is successful, you can fin
 
 
 
-4. Add ML Execute Pipeline activity: search "ML Execute Pipeline" and add to the pipeline
+5. Add ML Execute Pipeline activity: search "ML Execute Pipeline" and add to the pipeline
 * General:
   * Name: MLADS Execute Pipeline
 * Settings: 
@@ -124,7 +124,7 @@ You run the "Debug" to test this pipeline. If the run is successful, you can fin
   * Experiment name: mlads
   * ML pipeline parameters: datekey : @{pipeline().parameters.runDate}
 
-5. Add "Create Merge Table" activity: search "Azure Data Explore" and add to the pipeline
+6. Add "Create Merge Table" activity: search "Azure Data Explore" and add to the pipeline
 * General: 
   *Name: Create Merge Table
 * Connection:
@@ -136,7 +136,7 @@ You run the "Debug" to test this pipeline. If the run is successful, you can fin
 `
 
 
-6. Add "Drop Extent Table" activity: search "Azure Data Explore" and add to the pipeline
+7. Add "Drop Extent Table" activity: search "Azure Data Explore" and add to the pipeline
 * General: 
   *Name: Drop Extent Table
 * Connection:
@@ -147,13 +147,13 @@ You run the "Debug" to test this pipeline. If the run is successful, you can fin
 .drop extents <| .show table @{pipeline().parameters.outputTableName} extents where tags has "@{pipeline().parameters.runDate}" 
 `
 
-7. Add "Get config 2" activity: search "lookup" from the activities and add to the pipeline
+8. Add "Get config 2" activity: search "lookup" from the activities and add to the pipeline
 * General:
   * Name: Get config 2
 * Settings:
   * Source dataset: Config
 
-8. Add "Get SAS 2" activity: search "web" from the activities and add to the pipeline
+9. Add "Get SAS 2" activity: search "web" from the activities and add to the pipeline
 * General:
   * Name: Get SAS 2
 * Settings:
@@ -163,7 +163,7 @@ You run the "Debug" to test this pipeline. If the run is successful, you can fin
     * Autentication: MSI
     * Resource: https://vault.azure.net
 
-9. Add "Ingest Data" activity: search "Azure Data Explore" and add to the pipeline
+10. Add "Ingest Data" activity: search "Azure Data Explore" and add to the pipeline
 * General: 
   *Name: Ingest Data
 * Connection:
@@ -175,7 +175,7 @@ You run the "Debug" to test this pipeline. If the run is successful, you can fin
 with ( format = 'tsv', tags = '[@{pipeline().parameters.runDate}]', ignoreFirstRecord = true)
 `
 
-10. Final Step, draw the link to connect each activity from activity 1 to 9. 
+11. Final Step, draw the link to connect each activity from activity 1 to 9. 
 
 ![](https://github.com/kecoli/AzureMLOps/blob/master/pipeline.PNG)
 
