@@ -6,7 +6,7 @@ in Connection, search Azure Data Explore
 * Connect via integration runtime:  keep the default
 * Account selection method: From Azure subscription
 * Cluster: mlads 
-* Tenant: keep the prefilled value
+* Tenant: keep the auto-filled value
 * Service principal ID:  paste the Application ID of mlads_aad
 * Service principal key: paste the Value of the mlads_aad's secret. 
 * Database: MLADS
