@@ -174,3 +174,8 @@ You run the "Debug" to test this pipeline. If the run is successful, you can fin
 .ingest into @{pipeline().parameters.outputTableName}(h"@{activity('Get config 2').output.firstRow.storageUrl}@{pipeline().parameters.modelName}/current/@{pipeline().parameters.outputFileName}@{activity('Get SAS 2').output.value}") 
 with ( format = 'tsv', tags = '[@{pipeline().parameters.runDate}]', ignoreFirstRecord = true)
 `
+
+10. Final Step, draw the link to connect each activity from Step 1 to 9. 
+
+![](https://github.com/kecoli/AzureMLOps/blob/master/pipeline.PNG)
+
