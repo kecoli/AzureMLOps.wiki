@@ -128,7 +128,7 @@ https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-tab
 * Link to Storage: paste the "Blob SAS URL"
 * Click "Edit schema" and click "Start ingestion"
 * Once the ingestion completes, run a sample query to check the data
-* "sampleusage | take 10"
+`sampleusage | take 10`
 
 * Click "Permissions", and "+ Add"
 * Select a role: AllDatabasesAdmin
