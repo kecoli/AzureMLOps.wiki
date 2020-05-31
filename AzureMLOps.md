@@ -1,7 +1,7 @@
 # Working in progress!! 
-due to the remote lab session, I need to convert the planned demo session to this self-serving material. I have also signed up for a in-person MLADS lab session later this year. Hope to cover more customized setup by that time
+due to the remote lab session, I need to convert the planned demo session to this self-serving material. I have also signed up for a in-person MLADS lab session later this year. Hope to cover more customized setup by that time.
 
-# This is a self serving tutorial on how to set up ML platform and deploy ML models with Azure.
+# This is a self serving tutorial on how to set up ML platform and deploy ML models with Azure. No prior experience on on Azure is needed, however, some experience with Python programming can help to expedite the learning. The session objective is to walk through how to set up ML platform where Applied Scientist can self-serve on managing ML models in production. This template replicates a simplified version of the MLOPs system my team is using, which has hosted 30+ ML models in production to support Microsoft Cloud. Happy to discuss more on the extension and best practice. 
 
 ***
 
