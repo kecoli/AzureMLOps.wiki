@@ -11,7 +11,7 @@ _[MLADS lab session sign-in form (Optional)](https://forms.office.com/Pages/Resp
 
 ***
 
-# The following tutorial are structured into three parts in sequence. 
+# The following tutorial are structured into a few modules in sequence. 
 
 ## [Part 1: Account and Service Setup](https://github.com/kecoli/AzureMLOps/wiki/Part-1:-Account-and-Service-Setup) (30 mins)
 
