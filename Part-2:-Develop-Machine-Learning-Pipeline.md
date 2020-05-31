@@ -1,4 +1,4 @@
-In this part, we will walk through how to config the ML code repo with Azure DevOps, and build, release and deploy a toy ML model. 
+In this part, we will walk through how to config the ML code repo with Azure DevOps, and build, release and deploy a toy ML model. Here we focus on the system setups, and will light weight on the ML and Python part for now. 
 
 ## Step 1: Build Repo File system with Azure DevOps
 
