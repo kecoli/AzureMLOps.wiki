@@ -8,13 +8,13 @@ This is a self serving tutorial on how to set up ML platform and deploy ML model
 
 ***
 
-### _For MLADS lab session attendees (Microsoft Only):_
+## _For MLADS lab session attendees (Microsoft Only):_
 
 If you have any questions, please feel free to ping _**klei** @microsoft through **Teams**_ for help. 
 
 _Please help to sign in through the form below. We may continue the content development on a team site, and would like to send you the updated location through the email you provided in the form_
 
-_[MLADS lab session sign-in form (Optional)](https://forms.office.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR9rm_mddWdVGnsgNe1xWflZUMkVSNVlQM0E4V0hGWFVCMUc4WDdSSk5QQi4u)_
+### _[MLADS lab session sign-in form (Optional)](https://forms.office.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR9rm_mddWdVGnsgNe1xWflZUMkVSNVlQM0E4V0hGWFVCMUc4WDdSSk5QQi4u)_
 
 ***
 
