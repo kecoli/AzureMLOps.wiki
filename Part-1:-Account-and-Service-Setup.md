@@ -142,19 +142,17 @@ We use [Azure Key Vault](https://docs.microsoft.com/en-us/azure/key-vault/genera
 
 Find the default Key Vault Service under the same resource group, with name "mladsXXXX". This Key Vault was created with AML. 
 
-* Create a new Secrets 
-* Upload options: Manual
-* Name: blobSAS
-* Value: {Blob SAS URL} you saved earlier
-
-Once the secret is created, 
-
 * "Access policies" of the Key Vault
 * "+ Add Access Policy"
 * Configure from template: Key, Secret, & Certificate Management
 * Select principal:  you can add your user account, and two "MLADS" (one from ADF, one from the Azure ML service)
 
-Check if the "Current Access Policies" has the two "MLADS" application
+* Create a new Secrets 
+* Upload options: Manual
+* Name: blobSAS
+* Value: {Blob SAS URL} you saved earlier
+
+Once the secret is created, check if the "Current Access Policies" has the two "MLADS" application
 
 I created two Secret during this tutorial, one for storing SAS token of blob account, one for storing mlads_aad service principle password. 
 
