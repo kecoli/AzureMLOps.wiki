@@ -9,7 +9,7 @@ Open Team Explorer, click Manage Connections, and add the repo.
 
 You should see the folder structure in Solution Explorer. You can right click the folder and choose open folders in File Explore, to access the local files. 
 
-Download the folder from this [link](https://github.com/kecoli/AzureMLOps/tree/master/aml) to your locale folder, and commit the changes back to Azure DevOps Repo.
+Download the folder from this [link](https://github.com/kecoli/AzureMLOps/tree/master/aml) to your local folder, and commit the changes back to Azure DevOps Repo.
 
 
 
