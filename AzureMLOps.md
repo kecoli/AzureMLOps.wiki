@@ -10,7 +10,7 @@ This is a self serving tutorial on how to set up ML platform and deploy ML model
 
 ### _For MLADS lab session attendees (Microsoft Only):_
 
-If you have any questions, please feel free to ping klei at Microsoft for help. 
+If you have any questions, please feel free to ping **klei** at Microsoft through **Teams **for help. 
 
 _Please help to sign in through the form below. We may continue the content development on a team site, and would like to send you the updated location through the email you provided in the form_
 
