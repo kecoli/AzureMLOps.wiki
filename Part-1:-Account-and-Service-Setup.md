@@ -1,4 +1,4 @@
-## Note: if you are using Microsoft Internal subscription (e.g., the one your team is using), please add some name identifier for all of your services. For example :  mlads_aad -> mlads_aad_klei. This would help you to locate the right app to give authentication. 
+## Note: if you are using Microsoft Internal subscription (e.g., the one your team is using), please add some name identifier to the services you will create. For example :  mlads_aad -> mlads_aad_klei. This would help you to locate the app you created to give authentication, since we all use the same company directory, and many apps (services) can have the same name.
 
 
 ## Step 1: Create Azure subscription
