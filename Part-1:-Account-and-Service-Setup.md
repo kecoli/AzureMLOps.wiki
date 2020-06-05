@@ -17,7 +17,7 @@ We will create and link all the services under this resource group.
 We use [Azure Active Directory](https://azure.microsoft.com/en-us/services/active-directory/#overview) to manage the identify across services. 
 
 * Click App registrations
-* Name: mlads_aad
+* Name: mlads_aad_*****(something help to you to identify your own app, when you are using Microsoft internal subscription)
 * Supported account types: single tenant
 * Save the Application ID
 * Click Certificates & secrets, and "+ New client secret"
@@ -64,7 +64,7 @@ In this step, we are going to upload a toy dataset to a blob storage, as the sta
 * Save "Blob SAS URL". 
 * In Access control, click "Add a role assignment"
 * Role: Contributor
-* Select: add your user account and AAD "mlads_aad" 
+* Select: add your user account and AAD "mlads_aad_*****" 
 
 Some service will need to access the blob through SAS token, while other services are OK with Account Key. In general, SAS token is a better way for management the security. 
 
@@ -132,7 +132,7 @@ https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-tab
 
 * Click "Permissions", and "+ Add"
 * Select a role: AllDatabasesAdmin
-* Select principals: AAD "mlads_aad"
+* Select principals: AAD "mlads_aad_*****"
 * Save
  
 
@@ -154,7 +154,7 @@ Find the default Key Vault Service under the same resource group, with name "mla
 
 Once the secret is created, check if the "Current Access Policies" has the two "MLADS" application
 
-I created two Secret during this tutorial, one for storing SAS token of blob account, one for storing mlads_aad service principle password. 
+I created two Secret during this tutorial, one for storing SAS token of blob account, one for storing mlads_aad_***** service principle password. 
 
 
 ## Glossary:
