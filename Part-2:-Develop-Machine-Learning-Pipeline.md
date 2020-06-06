@@ -7,7 +7,7 @@ Connect to your Azure DevOps Git repo created earlier. You can use different git
 In Visual Studio
 Open Team Explorer, click Manage Connections, and add the repo. 
 
-You should see the folder structure in Solution Explorer. You can right click the folder and choose open folders in File Explore, to access the local files. 
+You should see the half of the folder structure in Solution Explorer. You can right click the folder and choose open folders in File Explore, to access the local files. At this point, you would only see the content under the adf folder (assuming you have configure the ADF service with this git), and the next step is to upload the aml folder (model python template) to the git. 
 
 Download the folder from this [link](https://github.com/kecoli/AzureMLOps/tree/master/aml) to your local folder, and commit the changes back to Azure DevOps Repo.
 
