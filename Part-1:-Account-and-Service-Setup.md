@@ -85,7 +85,7 @@ The "MLADS" repo will track both the Python ML scripts and Azure Data Factory sc
 
 ## Step 7: Create Azure Data Factory:
 
-[Azure Data Factory](https://docs.microsoft.com/en-us/azure/data-factory/introduction) carries the data across different services. In this tutorial, we use ADF to manage the overall data pipeline. Notice AML also has a "pipeline" concept. The difference between the two is ADF pipeline is a higher layer on top of the AML pipeline. ADF pipeline move data from Azure Data Explore to Azure Blob Storage, where AML pipeline picks up the data as the model input, runs ML scripts, and produce the model output back tot Azure Blob Storage, and then picked up by Azure Data Explore to meet the user. 
+[Azure Data Factory](https://docs.microsoft.com/en-us/azure/data-factory/introduction) carries the data across different services. In this tutorial, we use ADF to manage the overall data pipeline. Notice AML also has a "pipeline" concept. The difference between the two is ADF pipeline is a higher layer on top of the AML pipeline. ADF pipeline move data from Azure Data Explore to Azure Blob Storage, where AML pipeline picks up the data as the model input, runs ML scripts, and produce the model output back to Azure Blob Storage, and then picked up by Azure Data Explore to meet the user. 
 
 Go to https://portal.azure.com/#create/hub, search "data factory"
 * Name: MLADS
