@@ -60,7 +60,7 @@ in Connection, in Compute tab, search Azure ML Service
 > * Name: modelName Type: String DEFAULT VALUE: mlads
 > * Name: runDate Type: Int DEFAULT VALUE: 20200601
 > * Name: outputTableName Type: String DEFAULT VALUE: mlads_output
-> * Name: inputTableName Type: String DEFAULT VALUE: sampleusage
+> * Name: inputTableName Type: String DEFAULT VALUE: sampleUsage
 > * Name: outputFileName Type: String DEFAULT VALUE: mlads_output.tsv
 
 1. Add "Get config" activity: search "lookup" from the activities and add to the pipeline
@@ -95,7 +95,7 @@ in Connection, in Compute tab, search Azure ML Service
 >     encoding =UTF8NoBOM
 > )
 > <|
-> database('MLADS').sampleusage
+> database('MLADS').@{pipeline().parameters.inputTableName}
 > `
 
 > Draw the link among the three activities
