@@ -13,7 +13,7 @@ Next step is to upload the aml folder (model python template) to the git. Downlo
 
 
 
-![](https://github.com/kecoli/AzureMLOps/blob/master/ado_file.PNG)
+![](https://github.com/kecoli/AzureMLOps/blob/master/ado_file.png)
 
 The MLADS repo contains two main folder: adf and aml. As the name suggests, ADF pipeline scripts are tracked inside adf folder, while ML related scripts and AML config files are tracked inside aml folder. The development of adf is through interactive web UI, hence you don't need to edit the json files under adf folder. There is another yml file outside aml and adf folder, it was generated through Azure DevOps, again, you don't need to edit it. The focus of the tutorial is on the file structures under aml folder. 
 
