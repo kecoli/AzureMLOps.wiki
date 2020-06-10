@@ -63,7 +63,14 @@ In this step, we are going to upload a toy dataset to a blob storage, as the sta
 * "+" Container with name "mlads"
 * Click "Upload", and select the sample file from this github link:https://github.com/kecoli/AzureMLOps/blob/master/sampleUsage.csv
 * Click the file and click "Generate SAS", and select the permission, start and expiry time
-* Save "Blob SAS URL". 
+* Save {Blob SAS URL}.
+
+
+
+* Go back to the storage account page
+* Click "Shared Access Signature" from the left panel and select the permission, start and expiry time
+  * Allowed resource types : "Container"
+* Save {SAS token}. 
 * In Access control, click "Add a role assignment"
 * Role: Contributor
 * Select: add your user account and AAD "mlads_aad_*****" 
@@ -127,7 +134,7 @@ https://docs.microsoft.com/en-us/azure/data-explorer/one-click-ingestion-new-tab
 * Ingest new data(preview)
 * Table: Create new with name "sampleusage"
 * Ingestion type: From blob
-* Link to Storage: paste the "Blob SAS URL"
+* Link to Storage: paste the "Blob SAS Url"
 * Click "Edit schema" and click "Start ingestion"
 * Once the ingestion completes, run a sample query to check the data
 `sampleusage | take 10`
@@ -152,7 +159,7 @@ Find the default Key Vault Service under the same resource group, with name "mla
 * Create a new Secrets 
 * Upload options: Manual
 * Name: blobSAS
-* Value: {Blob SAS URL} you saved earlier
+* Value: {SAS Token} you saved earlier
 
 Once the secret is created, check if the "Current Access Policies" has the two "MLADS" application
 
