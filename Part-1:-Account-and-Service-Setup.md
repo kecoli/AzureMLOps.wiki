@@ -69,7 +69,7 @@ In this step, we are going to upload a toy dataset to a blob storage, as the sta
 
 * Go back to the storage account page
 * Click "Shared Access Signature" from the left panel and select the permission, start and expiry time
-  * Allowed resource types : "Container"
+  * Allowed resource types : "Service" "Container"
 * Save {SAS token}. 
 * In Access control, click "Add a role assignment"
 * Role: Contributor
