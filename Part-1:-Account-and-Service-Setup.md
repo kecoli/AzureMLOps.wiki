@@ -48,9 +48,15 @@ Click "Launch now" under "Try the new Azure Machine Learning studio"
   * Storage account: mlads*****
   * Blob container: mlads
   * Authentication type: Account key
-  * Account key: paste the key from the blob account "Access keys" tab. 
+  * Account key: paste the key from the blob storage account "Access keys" tab. 
 
 This step is to attach a container from the blob account to ML workspace. 
+
+![](https://github.com/kecoli/AzureMLOps/blob/master/blobAccessKeys.PNG)
+
+
+
+
 
 ## Step 5: Upload a sample dataset to the blob account:
 
