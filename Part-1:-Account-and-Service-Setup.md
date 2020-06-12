@@ -41,6 +41,8 @@ Go to https://portal.azure.com/#create/hub, search "Machine Learning":
 
 Click "Launch now" under "Try the new Azure Machine Learning studio" 
 
+
+
 * In DataStores tab, click "New datastore"
   * Datastore name" mlads
   * Datastore type: Azure Blob Storage
@@ -50,7 +52,9 @@ Click "Launch now" under "Try the new Azure Machine Learning studio"
   * Authentication type: Account key
   * Account key: paste the key from the blob storage account "Access keys" tab. 
 
+
 This step is to attach a container from the blob account to ML workspace. 
+![](https://github.com/kecoli/AzureMLOps/blob/master/datastore.PNG)
 
 ![](https://github.com/kecoli/AzureMLOps/blob/master/blobAccessKeys.PNG)
 
